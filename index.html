@@ -63,7 +63,7 @@ input,textarea{width:100%;border:3px solid var(--ink);border-radius:14px;backgro
 <body data-p="home">
 <header id="top"><span class="dis" id="brand"></span><span class="sp"></span><claude-share></claude-share><span id="clock" hidden aria-label="Segundos restantes"></span><button id="snd" aria-label="Sonido"></button></header>
 <style>
-#home h1{font-size:clamp(42px,12.5vw,84px);letter-spacing:-.02em}
+#home h1{font-size:clamp(42px,12.5vw,84px);letter-spacing:-.02em}@media(min-width:820px){#home h1{font-size:clamp(42px,6.6vw,84px)}}
 #home .lead{font-size:20px;font-weight:700;max-width:30ch}
 .hero{position:relative;padding:34px 0 70px}
 .hero .paper{width:min(74%,46dvh);transform:rotate(-3deg)}
@@ -405,7 +405,7 @@ function inicio(err){if(net||game)cierra();st=null;document.body.dataset.p='home
    h('div',{cls:'pick'},boton('‹',()=>cambia(-1)),bw,boton('›',()=>cambia(1)),nm),msg,
    boton('Crear sala',()=>{if(listo())crear(Array.from({length:4},()=>'ABCDEFGHJKLMNPRSTUVZ'[rnd(20)]).join(''))},'go'),
    h('form',{cls:'join',on:{submit(e){e.preventDefault();SFX.pop();ent()}}},cod,h('button',{cls:'alt',type:'submit'},'Entrar')),
-   h('div',{cls:'row'},boton('Practicar con bots',()=>{if(listo())crear('',null,true)}),boton('Entrar como pantalla',()=>ent(true),'flat')),
+   h('div',{cls:'row'},boton('Practicar con bots',()=>{if(listo())crear('',null,true)}),boton('Entrar como pantalla',()=>ent(true),'flat'),h('a',{href:'juegos/',style:'font-weight:900;color:inherit;padding:12px 18px;text-underline-offset:3px'},'Más juegos')),
    h('details',{},h('summary',{style:'font-weight:900;min-height:44px;padding-top:10px;cursor:pointer'},'Cómo se juega'),h('ol',{},['Cada uno recibe una frase absurda y secreta, y la dibuja.','Sale un dibujo a la vez. Los demás le inventan un título falso.','Todos votan cuál creen que es el título verdadero.',`Acertar da ${PTS.acierto} puntos y ${PTS.artista} al artista. Cada persona que cae en tu mentira te da ${PTS.mentira}. La última ronda vale doble si juegas más de una.`].map(x=>h('li',{},x)))))))}
 /* Volver solo a la partida si la página se recarga */
 {const s=store(SS,'gb_ses'),hs=store(SS,'gb_host');if(s&&Date.now()-s.t<72e5&&me.nm){if(s.host){if(hs)crear(s.code,hs,!s.code);else inicio()}else entrar(s.code,s.sp)}else inicio()}
